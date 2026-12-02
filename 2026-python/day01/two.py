@@ -9,9 +9,8 @@ with open("input.txt") as f:
         else:
             m[num] = 1
 
-h = []
-for k, v in m.items():
-    heapq.heappush(h, (v, k))
+h = [(v, k) for k, v in m.items()]
+heapq.heapify(h)
 
 print("top3:")
 product = 1
