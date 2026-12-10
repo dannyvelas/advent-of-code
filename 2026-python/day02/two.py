@@ -46,6 +46,7 @@ def get_best_jump(c: int, freq: Counter):
         if freq[curr_best] != 0:
             freq[curr_best] -= 1
             return 6 - i
+    assert False
 
 
 # load input
@@ -57,9 +58,6 @@ for b in program:
 
 pos = 0
 for _ in range(len(program)):
-    best_jump = get_best_jump(pos % 6, freq)
-    if best_jump is None:
-        break
-    pos += best_jump
+    pos += get_best_jump(pos % 6, freq)
 
 print(pos)
