@@ -1,4 +1,3 @@
-from typing import List, Tuple
 from collections import Counter
 
 """
@@ -43,7 +42,7 @@ v = 543210
 
 def get_best_jump(c: int, freq: Counter) -> int | None:
     for i in range(6):
-        curr_best = c - i if (c - i) >= 0 else (6 + c) - i
+        curr_best = (c - i) % 6
         if freq[curr_best] != 0:
             freq[curr_best] -= 1
             return 6 - i
@@ -51,11 +50,11 @@ def get_best_jump(c: int, freq: Counter) -> int | None:
 
 
 # load input
-as_num = {y: x for x, y in zip([i for i in range(6)], "roygbv")}
+order = "roygbv"
 freq = Counter()
 with open("input.txt") as f:
     for b in f.read().strip():
-        freq[as_num[b]] += 1
+        freq[order.index(b)] += 1
 
 pos = 0
 while True:
