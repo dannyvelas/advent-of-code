@@ -23,15 +23,14 @@ pos = 0
 pos_m = {y: x for x, y in zip([i for i in range(6)], "roygbv")}
 
 with open("input.txt") as f:
-    for line in f.readline().strip():
-        for b in line:
-            curr_char_pos = pos % 6
+    for b in f.read().strip():
+        curr_char_pos = pos % 6
 
-            dest_char = b
-            dest_char_pos = pos_m[dest_char]
-            diff = dest_char_pos - curr_char_pos
-            if diff > 0:
-                pos += diff
-            else:
-                pos += diff + 6
+        dest_char = b
+        dest_char_pos = pos_m[dest_char]
+        diff = dest_char_pos - curr_char_pos
+        if diff > 0:
+            pos += diff
+        else:
+            pos += diff + 6
 print(pos)
