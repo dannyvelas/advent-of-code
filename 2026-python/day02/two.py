@@ -40,24 +40,23 @@ v = 543210
 """
 
 
-def get_best_jump(c: int, freq: Counter) -> int | None:
+def get_best_jump(c: int, freq: Counter):
     for i in range(6):
         curr_best = (c - i) % 6
         if freq[curr_best] != 0:
             freq[curr_best] -= 1
             return 6 - i
-    return None
 
 
 # load input
+program = open("input.txt").read().strip()
 order = "roygbv"
 freq = Counter()
-with open("input.txt") as f:
-    for b in f.read().strip():
-        freq[order.index(b)] += 1
+for b in program:
+    freq[order.index(b)] += 1
 
 pos = 0
-while True:
+for _ in range(len(program)):
     best_jump = get_best_jump(pos % 6, freq)
     if best_jump is None:
         break
