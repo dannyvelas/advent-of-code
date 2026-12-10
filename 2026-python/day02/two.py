@@ -54,9 +54,8 @@ def get_best_jump(c: int, freq: Counter) -> int | None:
 as_num = {y: x for x, y in zip([i for i in range(6)], "roygbv")}
 freq = Counter()
 with open("input.txt") as f:
-    for line in f.readline().strip():
-        for b in line:
-            freq[as_num[b]] += 1
+    for b in f.read().strip():
+        freq[as_num[b]] += 1
 
 pos = 0
 while True:
