@@ -23,14 +23,9 @@ pos = 0
 order = "roygbv"
 
 with open("input.txt") as f:
-    for b in f.read().strip():
+    for dest_char in f.read().strip():
         curr_char_pos = pos % 6
-
-        dest_char = b
         dest_char_pos = order.index(dest_char)
         diff = dest_char_pos - curr_char_pos
-        if diff > 0:
-            pos += diff
-        else:
-            pos += diff + 6
+        pos += (diff % 6) or 6
 print(pos)
