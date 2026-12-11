@@ -10,11 +10,9 @@ start = 1
 lo, hi = 0, start
 while hi < len(arr):
     while hi < len(arr):
-        if arr[lo] != arr[hi] and arr[lo] == "?":
-            arr[lo] = arr[hi]
-        elif arr[lo] != arr[hi] and arr[hi] == "?":
+        if arr[lo] != arr[hi] and arr[hi] == "?":
             arr[hi] = arr[lo]
-        elif arr[lo] != arr[hi]:
+        elif arr[lo] != arr[hi] and arr[lo] != "?":
             break
         lo, hi = lo + 1, hi + 1
     if hi == len(arr):
