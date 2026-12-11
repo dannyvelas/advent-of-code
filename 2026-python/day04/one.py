@@ -1,4 +1,5 @@
 with open("input.txt") as f:
+    sum = 0
     for file_line in f:
         line = file_line.strip()
         arr = list(line)
@@ -20,4 +21,5 @@ with open("input.txt") as f:
             arr = list(line)
             start += 1
             lo, hi = 0, start
-        print(start)
+        sum += start
+    print(sum)
