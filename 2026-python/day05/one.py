@@ -26,9 +26,7 @@ def get_nums(display: int, amt_pressed: int) -> Set[int]:
     if amt_pressed == 3:
         return s
 
-    for i in range(len(line)):
-        # press first button
-        button = line[i]
+    for button in line:
         result = press(display, button)
         s.add(result)
 
