@@ -1,4 +1,5 @@
 from typing import Set
+from collections import deque
 
 line = [x.strip("[]") for x in open("input.txt").read().strip().split(" ")]
 
@@ -21,19 +22,21 @@ def press(display: int, button: str) -> int:
         return int(display) * 10 + int(button)
 
 
-def get_nums(display: int, amt_pressed: int, seen: Set[int]):
-    seen.add(display)
-    if amt_pressed == 3:
-        return
+def get_nums():
+    seen = set()
 
-    for button in line:
-        # press first button
-        result = press(display, button)
+    q = deque()
+    q.append((0, 0))
 
-        # click more buttons
-        get_nums(result, amt_pressed + 1, seen)
+    while q:
+        amt_presses, display = q.popleft()
+        if amt_presses == 3:
+            break
+        for button in line:
+            result = press(display, button)
+            seen.add(result)
+            q.append((amt_presses + 1, result))
+    return sum(seen)
 
 
-seen = set()
-get_nums(0, 0, seen)
-print(sum(seen))
+print(get_nums())
