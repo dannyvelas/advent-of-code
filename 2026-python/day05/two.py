@@ -1,14 +1,14 @@
 from typing import Set
 import math
+from collections import deque
 
 line = [x.strip("[]") for x in open("input.txt").read().strip().split(" ")]
 
 
 def num_len(x: int) -> int:
-    return len(str(x))
-    # if x == 0:
-    #    return 1
-    # return math.floor(math.log10(x)) + 1
+    if x == 0:
+        return 1
+    return math.floor(math.log10(x)) + 1
 
 
 def press(display: int, button: str) -> int:
@@ -31,19 +31,20 @@ def press(display: int, button: str) -> int:
         return display if num_len(display) == 4 else int(display) * 10 + int(button)
 
 
-def get_nums(display: int, seen: Set[int]):
-    if display in seen:
-        return
-    seen.add(display)
+def get_nums():
+    seen = set()
 
-    for button in line:
-        # press first button
-        result = press(display, button)
+    q = deque()
+    q.append(0)
 
-        # click more buttons
-        get_nums(result, seen)
+    while q:
+        display = q.popleft()
+        for button in line:
+            result = press(display, button)
+            if result not in seen:
+                q.append(result)
+            seen.add(result)
+    return sum(seen)
 
 
-seen = set()
-get_nums(0, seen)
-print(seen)
+print(get_nums())
