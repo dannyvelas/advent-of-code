@@ -5,9 +5,10 @@ line = [x.strip("[]") for x in open("input.txt").read().strip().split(" ")]
 
 
 def num_len(x: int) -> int:
-    if x == 0:
-        return 1
-    return math.floor(math.log10(x)) + 1
+    return len(str(x))
+    # if x == 0:
+    #    return 1
+    # return math.floor(math.log10(x)) + 1
 
 
 def press(display: int, button: str) -> int:
@@ -30,23 +31,19 @@ def press(display: int, button: str) -> int:
         return display if num_len(display) == 4 else int(display) * 10 + int(button)
 
 
-def get_nums(display: int, seen: Set[int]) -> Set[int]:
-    s = set()
+def get_nums(display: int, seen: Set[int]):
     if display in seen:
-        return s
+        return
     seen.add(display)
 
     for button in line:
         # press first button
         result = press(display, button)
-        s.add(result)
 
         # click more buttons
-        more_results = get_nums(result, seen)
-        s.update(more_results)
-
-    return s
+        get_nums(result, seen)
 
 
-nums_set = get_nums(0, set())
-print(sum(nums_set))
+seen = set()
+get_nums(0, seen)
+print(seen)
