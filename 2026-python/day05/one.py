@@ -21,21 +21,19 @@ def press(display: int, button: str) -> int:
         return int(display) * 10 + int(button)
 
 
-def get_nums(display: int, amt_pressed: int) -> Set[int]:
-    s = set()
+def get_nums(display: int, amt_pressed: int, seen: Set[int]):
+    seen.add(display)
     if amt_pressed == 3:
-        return s
+        return
 
     for button in line:
+        # press first button
         result = press(display, button)
-        s.add(result)
 
         # click more buttons
-        more_results = get_nums(result, amt_pressed + 1)
-        s.update(more_results)
-
-    return s
+        get_nums(result, amt_pressed + 1, seen)
 
 
-nums_set = get_nums(0, 0)
-print(sum(nums_set))
+seen = set()
+get_nums(0, 0, seen)
+print(sum(seen))
