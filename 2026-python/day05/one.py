@@ -1,4 +1,3 @@
-from typing import Set
 from collections import deque
 
 line = [x.strip("[]") for x in open("input.txt").read().strip().split(" ")]
