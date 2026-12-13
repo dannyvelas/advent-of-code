@@ -11,7 +11,7 @@ with open("input.txt") as f:
             m[cnx].add(parent)
 
 
-def bfs(m: DefaultDict[int, Set], start: int, target: int) -> int:
+def bfs(m: DefaultDict[int, Set], start: int, target: int, perimeter: Set[int]) -> int:
     i = 0
     q = deque([start])
     seen = set([start])
@@ -20,7 +20,8 @@ def bfs(m: DefaultDict[int, Set], start: int, target: int) -> int:
         top = q.popleft()
         if i == target:
             return top
-        for neighbor in m[top]:
+        sorted_neighbors = sorted(m[top], key=lambda x: x not in perimeter)
+        for neighbor in sorted_neighbors:
             if neighbor in seen:
                 continue
             q.append(neighbor)
@@ -29,6 +30,7 @@ def bfs(m: DefaultDict[int, Set], start: int, target: int) -> int:
     return -1
 
 
+perimeter = set([x for x in m if len(m[x]) < 4])
 corner = next(x for x in m if len(m[x]) == 2)
 target = len(m) // 2
-print(bfs(m, corner, target))
+print(bfs(m, corner, target, perimeter))
